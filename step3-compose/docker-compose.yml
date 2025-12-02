@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # 웹 서버 서비스
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=mydb
+    networks:
+      - app-network
+
+  # 데이터베이스 서비스
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=mydb
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+# 볼륨 정의
+volumes:
+  db-data:
+
+# 네트워크 정의
+networks:
+  app-network:
+    driver: bridge
+
