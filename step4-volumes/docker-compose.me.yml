@@ -1,0 +1,23 @@
+services:
+  # init:
+  #   pass
+
+  editor:
+    image: nginx:alpine
+    ports: 
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+      - app-data:/app/data
+    networks:
+      - app-network
+
+  # processor:
+  #   ...
+
+volumes:
+  app-data:
+
+networks:
+  app-network:
+    driver: bridge
