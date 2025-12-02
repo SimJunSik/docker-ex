@@ -1,0 +1,13 @@
+# 개발 환경용 Dockerfile 예제
+FROM alpine:latest
+
+LABEL maintainer="your-email@example.com"
+LABEL description="개발 환경용 Docker 이미지"
+LABEL environment="development"
+
+# 개발 환경 설정 (예: 디버깅 도구 설치)
+RUN echo "개발 환경 이미지가 빌드되고 있습니다..." && \
+    apk add --no-cache curl
+
+CMD ["echo", "개발 환경에서 실행 중입니다!"]
+

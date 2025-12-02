@@ -1,0 +1,9 @@
+FROM alpine:latest
+
+LABEL maintainer="wnstlr24@gmail.com"
+
+RUN echo "Hello, World!"
+RUN mkdir ex
+RUN ls -la /ex  # 디렉토리 생성 확인
+
+CMD ["echo", "Hello, World!"]
