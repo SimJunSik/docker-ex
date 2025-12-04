@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>네트워킹 실습</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #fa709a;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: left;
+        }
+        .status {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        button {
+            background: #fa709a;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        button:hover {
+            background: #e55a8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="font-size: 4rem; margin: 1rem 0;">🌐</div>
+        <h1>Docker 네트워킹 실습</h1>
+        <div class="info">
+            <h3>네트워크 구조:</h3>
+            <ul>
+                <li><strong>Frontend</strong> (포트 3000) → Frontend Network</li>
+                <li><strong>Backend</strong> (포트 5000) → Backend Network</li>
+                <li><strong>Database</strong> → Backend Network (외부 접근 불가)</li>
+            </ul>
+            <p>Frontend는 Backend Network에도 연결되어 있어 Backend와 통신할 수 있습니다.</p>
+        </div>
+        <div id="status" class="status"></div>
+        <button onclick="testConnection()">Backend 연결 테스트</button>
+    </div>
+    <script>
+        async function testConnection() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = '연결 중...';
+            statusDiv.className = 'status';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/health');
+                const data = await response.json();
+                statusDiv.textContent = `✅ 연결 성공! ${data.message}`;
+                statusDiv.className = 'status success';
+            } catch (error) {
+                statusDiv.textContent = `❌ 연결 실패: ${error.message}`;
+                statusDiv.className = 'status';
+            }
+        }
+    </script>
+</body>
+</html>
+
